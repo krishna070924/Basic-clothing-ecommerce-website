@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout — Neutral</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><a href="/">Neutral</a></div>
+    <nav class="nav-links">
+      <a href="/">Home</a>
+      <a href="/cart.html">Cart <span class="cart-count">0</span></a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Checkout</h1>
+    <form id="checkout-form">
+      <div class="form-grid">
+        <div>
+          <label>Full name</label>
+          <input name="name" required>
+        </div>
+        <div>
+          <label>Email</label>
+          <input type="email" name="email" required>
+        </div>
+        <div>
+          <label>Address</label>
+          <input name="address" required>
+        </div>
+        <div>
+          <label>City</label>
+          <input name="city" required>
+        </div>
+        <div>
+          <label>Postal code</label>
+          <input name="postal" required>
+        </div>
+        <div>
+          <label>Country</label>
+          <input name="country" required>
+        </div>
+      </div>
+      <h2 style="margin-top:18px">Payment (mock)</h2>
+      <div class="form-grid">
+        <div>
+          <label>Card holder</label>
+          <input name="cardname" required>
+        </div>
+        <div>
+          <label>Card number</label>
+          <input name="cardnum" required>
+        </div>
+        <div>
+          <label>Expiry</label>
+          <input name="expiry" required>
+        </div>
+        <div>
+          <label>CVC</label>
+          <input name="cvc" required>
+        </div>
+      </div>
+      <div style="margin-top:18px"><button type="submit" class="btn primary">Pay & Place order</button></div>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById('checkout-form').addEventListener('submit', e=>{
+      e.preventDefault();
+      // clear cart and redirect to success
+      localStorage.removeItem('cart');
+      window.location.href = '/thankyou.html';
+    });
+  </script>
+</body>
+</html>

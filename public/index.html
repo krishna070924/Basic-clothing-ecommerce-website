@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Neutral — Latest Arrivals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand"><a href="/">Neutral</a></div>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/category.html?category=men">Men</a>
+        <a href="/category.html?category=women">Women</a>
+        <a href="/category.html?category=kids">Kids</a>
+        <a href="/cart.html">Cart <span class="cart-count">0</span></a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <div class="hero-section">
+        <div class="hero-content">
+          <h1>THE PRE-FALL SALE</h1>
+          <p>Minimal essentials and wardrobe staples — now in a concise selection.</p>
+          <div class="hero-buttons">
+            <button class="btn primary-btn" onclick="location.href='/category.html?category=women'">SHOP WOMEN</button>
+            <button class="btn primary-btn" onclick="location.href='/category.html?category=men'">SHOP MEN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-column promo grid -->
+      <section style="padding:2rem 0">
+        <div class="promo-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+          <a class="promo-card" href="/category.html?category=women">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&q=80&auto=format&fit=crop" alt="New Arrivals">
+            <div class="promo-content">
+              <h3>New Arrivals</h3>
+              <button class="btn">SHOP NOW</button>
+            </div>
+          </a>
+          <a class="promo-card" href="/category.html?category=men">
+            <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?w=1200&q=80&auto=format&fit=crop" alt="Crisp & Cool">
+            <div class="promo-content">
+              <h3>Crisp &amp; Cool</h3>
+              <button class="btn">SHOP NOW</button>
+            </div>
+          </a>
+          <a class="promo-card" href="/category.html?category=men">
+            <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=1200&q=80&auto=format&fit=crop" alt="Best-Selling Tees">
+            <div class="promo-content">
+              <h3>Best-Selling Tees</h3>
+              <button class="btn">SHOP NOW</button>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <h2 class="section-title">Latest Arrivals</h2>
+      <div id="product-list" class="product-grid"></div>
+    </main>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal hidden">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-body">
+          <img id="modal-img" class="modal-img" src="" alt="Product Image">
+          <div class="modal-info">
+            <h2 id="modal-title">Product Name</h2>
+            <p id="modal-price" class="price"></p>
+            <p id="modal-desc">Product description goes here.</p>
+            <button id="modal-add-cart" class="btn primary-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+      (async ()=>{
+        const res = await fetch('/api/products');
+        const items = await res.json();
+        const wrap = document.getElementById('product-list');
+        items.forEach(p=> wrap.appendChild(window.app.createProductCard(p)));
+      })();
+    </script>
+  </body>
+</html>

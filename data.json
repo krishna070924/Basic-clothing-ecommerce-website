@@ -1,0 +1,20 @@
+
+[
+  { "id": "m1", "name": "Washed Linen Shirt", "price": 1499, "description": "Breathable washed-linen button-up with relaxed tailoring.", "category": "men", "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80", "featured": true },
+  { "id": "m2", "name": "Merino Crew Sweater", "price": 2499, "description": "Finely knit merino wool crewneck — soft, warm, refined.", "category": "men", "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80" },
+  { "id": "m3", "name": "Slim Chino", "price": 1799, "description": "Tailored slim-fit chinos in a durable stretch cotton.", "category": "men", "image": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" },
+  { "id": "m4", "name": "Classic Trench Coat", "price": 5999, "description": "Mid-length trench with clean lines and water-resistant finish.", "category": "men", "image": "https://images.unsplash.com/photo-1611485988300-b7530defb8e2?w=600&q=80" },
+  { "id": "m5", "name": "Painter Jacket", "price": 3999, "description": "Utility-style jacket with roomy pockets and structured shoulders.", "category": "men", "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80" },
+
+  { "id": "w1", "name": "Silk Slip Dress", "price": 5499, "description": "Bias-cut silk slip dress with minimalist silhouette.", "category": "women", "image": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80", "featured": true },
+  { "id": "w2", "name": "Oversized Blazer", "price": 4999, "description": "Soft-shouldered blazer cut for a contemporary, relaxed look.", "category": "women", "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80" },
+  { "id": "w3", "name": "Wide-Leg Trousers", "price": 3499, "description": "High-waist, wide leg trousers in a fluid drape fabric.", "category": "women", "image": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80" },
+  { "id": "w4", "name": "Ribbed Knit Top", "price": 1299, "description": "Lightweight ribbed top that layers beautifully.", "category": "women", "image": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80" },
+  { "id": "w5", "name": "Wool Overcoat", "price": 8999, "description": "Long wool overcoat with a clean collar and timeless cut.", "category": "women", "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80" },
+
+  { "id": "k1", "name": "Mini Denim Jacket", "price": 1999, "description": "Classic cropped denim jacket designed for play and layering.", "category": "kids", "image": "https://images.unsplash.com/photo-1611485988300-b7530defb8e2?w=600&q=80" },
+  { "id": "k2", "name": "Striped Cotton Polo", "price": 899, "description": "Soft, breathable polo with playful stripes.", "category": "kids", "image": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80" },
+  { "id": "k3", "name": "Comfy Joggers", "price": 999, "description": "Elastic waist joggers built for comfort and movement.", "category": "kids", "image": "https://images.unsplash.com/photo-1611485988300-b7530defb8e2?w=600&q=80" },
+  { "id": "k4", "name": "Playday Hoodie", "price": 1299, "description": "Cozy hoodie with a soft brushed interior.", "category": "kids", "image": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" },
+  { "id": "k5", "name": "Corduroy Overalls", "price": 1499, "description": "Durable corduroy overalls with adjustable straps.", "category": "kids", "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80" }
+]

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cart — Neutral</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><a href="/">Neutral</a></div>
+    <nav class="nav-links">
+      <a href="/">Home</a>
+      <a href="/category.html?category=men">Men</a>
+      <a href="/category.html?category=women">Women</a>
+      <a href="/category.html?category=kids">Kids</a>
+      <a href="/cart.html">Cart <span class="cart-count">0</span></a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Your Cart</h1>
+    <div id="cart-list" class="cart-list"></div>
+    <div style="margin-top:18px"><button id="proceed-checkout" class="btn primary">Proceed to Checkout</button></div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/cart.js"></script>
+</body>
+</html>

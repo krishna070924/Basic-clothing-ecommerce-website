@@ -1,0 +1,15 @@
+{
+  "name": "boutique-jewelry-store",
+  "version": "1.0.0",
+  "description": "Minimal boutique e-commerce demo (Express + vanilla JS)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

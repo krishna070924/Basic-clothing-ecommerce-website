@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Category — Neutral</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><a href="/">Neutral</a></div>
+    <nav class="nav-links">
+      <a href="/">Home</a>
+      <a href="/category.html?category=men">Men</a>
+      <a href="/category.html?category=women">Women</a>
+      <a href="/category.html?category=kids">Kids</a>
+      <a href="/cart.html">Cart <span class="cart-count">0</span></a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="category-layout">
+      <aside class="sidebar">
+        <div class="filter-block">
+          <h3 style="margin-bottom:12px">Category</h3>
+          <div class="filter-group">
+            <label><input type="checkbox" class="filter-checkbox" data-filter-type="category" data-filter-value="men"> <span>Men</span></label>
+            <label><input type="checkbox" class="filter-checkbox" data-filter-type="category" data-filter-value="women"> <span>Women</span></label>
+            <label><input type="checkbox" class="filter-checkbox" data-filter-type="category" data-filter-value="kids"> <span>Kids</span></label>
+          </div>
+        </div>
+
+        <div class="filter-block" style="margin-top:18px">
+          <h3 style="margin-bottom:12px">Type</h3>
+          <div class="filter-group">
+            <label><input type="checkbox" class="filter-checkbox" data-filter-type="type" data-filter-value="tops"> <span>Tops</span></label>
+            <label><input type="checkbox" class="filter-checkbox" data-filter-type="type" data-filter-value="bottoms"> <span>Bottoms</span></label>
+            <label><input type="checkbox" class="filter-checkbox" data-filter-type="type" data-filter-value="dresses"> <span>Dresses</span></label>
+          </div>
+        </div>
+
+        <div class="filter-block" style="margin-top:18px">
+          <h3 style="margin-bottom:12px">Color</h3>
+          <div style="display:flex;gap:8px">
+            <div style="width:20px;height:20px;background:#000"></div>
+            <div style="width:20px;height:20px;background:#0b74de"></div>
+            <div style="width:20px;height:20px;background:#1b873f"></div>
+            <div style="width:20px;height:20px;background:#d32f2f"></div>
+          </div>
+        </div>
+
+        <div class="filter-block" style="margin-top:18px">
+          <h3 style="margin-bottom:12px">Size</h3>
+          <div class="size-grid">
+            <div class="size-box">XXS</div>
+            <div class="size-box">XS</div>
+            <div class="size-box">S</div>
+            <div class="size-box">M</div>
+            <div class="size-box">L</div>
+          </div>
+        </div>
+      </aside>
+
+      <section>
+        <h1 id="cat-title">Category</h1>
+        <div id="products" class="product-grid"></div>
+      </section>
+    </div>
+  </main>
+  
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <div class="modal-body">
+        <img id="modal-img" class="modal-img" src="" alt="Product Image">
+        <div class="modal-info">
+          <h2 id="modal-title">Product Name</h2>
+          <p id="modal-price" class="price"></p>
+          <p id="modal-desc">Product description goes here.</p>
+          <button id="modal-add-cart" class="btn primary-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    function qs(param){
+      const u = new URL(location.href); return u.searchParams.get(param);
+    }
+    const cat = qs('category') || 'men';
+    document.getElementById('cat-title').textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+    (async ()=>{
+      const res = await fetch(`/api/products?category=${encodeURIComponent(cat)}`);
+      const items = await res.json();
+      const wrap = document.getElementById('products');
+      items.forEach(p=> wrap.appendChild(window.app.createProductCard(p)));
+    })();
+  </script>
+</body>
+</html>
